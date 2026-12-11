@@ -24,6 +24,30 @@
           "value": "肯定答案将为每个维数在临界参数处给出一个由秩一投影构造的反射见证，并使作者关于量子信道一般极端性的定理适用于该参数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three gives a two coordinate real witness and nine ordered products. The finite modular rule wraps exactly as in the paper.",
+        "correspondence": {
+          "conclusion": "Every ordered product, including every square, belongs to a single linearly independent family over the complex numbers in the complex square matrix space.",
+          "correspondence": "The zero based Lean coordinates encode Equation Eleven by subtracting the exponent modulo the dimension on both block indices. The product family is indexed by a pair and tested over the complex numbers.",
+          "definitions": "Page nine fixes the shift. Equation Eleven supplies the block and the cyclic conjugates. The numbered conjecture specifies the common reflection from the real unit vector.",
+          "hypotheses": "The dimension is at least three and the existential vector is real with Euclidean norm one. The critical scalar is the negative reciprocal of one less than the dimension.",
+          "reviewer": "site-review-4daNaXn2sdtIKNlIXI6Qmo4zkxhRFcWlCIYBnUbvsP0",
+          "scope": "The numbered conjecture fixes the real witness at the critical parameter. The preceding preview explains the conditional generic extremality theorem, and the numerical paragraph gives evidence for five dimensions.",
+          "source_statement": "Conjecture Three dot Thirteen on page seventeen of the fourth arXiv version asks for a real witness in every dimension from three onward at the critical parameter."
+        },
+        "dependencies": "The shift on page nine, Equation Eleven on page ten and the common reflection on page seventeen give the definitions. Remark Three dot Four and Theorem Three dot Nine confirm the indexed reading.",
+        "domains": "The dimension ranges over natural numbers at least three. The witness has real entries and is embedded in complex matrices whose linear combination coefficients are complex.",
+        "evidence": {
+          "audit_sha256": "c188f6735baae7db451824ce753e51cf2c040efbc6115db24a46be2f13370c82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e64e25a75aa698209ae2926a87fa8b15d6c5cbba7f40eb897c0e6bd72133dd6d"
+        },
+        "nonvacuity": "The unit sphere is nonempty and the critical scalar is defined in every allowed dimension. The independence requirement remains substantive for a unit witness.",
+        "preparer": "site-publication-e3be17c37e69e764b635251857d1af7d8f320e1a",
+        "reviewer": "site-review-4daNaXn2sdtIKNlIXI6Qmo4zkxhRFcWlCIYBnUbvsP0",
+        "source_sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98",
+        "target_digest": "611e1106bb2cefbcbc07a7e38e708ea57978af428cb2a7ef009231d250bc5b77"
+      },
       "source": {
         "authors": [
           "Uffe Haagerup",
@@ -36,7 +60,7 @@
         "revision": "e3be17c37e69e764b635251857d1af7d8f320e1a",
         "sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "611e1106bb2cefbcbc07a7e38e708ea57978af428cb2a7ef009231d250bc5b77"
     }
   }

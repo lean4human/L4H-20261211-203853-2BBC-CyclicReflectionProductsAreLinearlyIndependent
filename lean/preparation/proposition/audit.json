@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included and has two real witness coordinates. The dimension condition excludes every smaller natural number.",
+      "clause": "dimension-and-real-unit-witness",
+      "conclusion": "The sum of the squares of the real coordinates equals one, imposing the Euclidean unit condition on the same witness used below.",
+      "definitions": "A real valued function on the finite coordinate type represents a real column of length one less than the matrix dimension.",
+      "dependencies": "The finite sum of squares in Mathlib expresses the real unit sphere without further assumptions on the coordinates.",
+      "hypotheses": "The dimension bound of three gives the same domain for natural numbers as for integers in the paper.",
+      "nonvacuity": "The first coordinate vector satisfies the unit constraint in every allowed dimension. Product independence adds a further requirement.",
+      "quantifiers": "The dimension is universally quantified before choosing the real vector, so the witness may depend on the dimension.",
+      "scope_and_credit": "This is the quantifier order and real witness space in Haagerup, Musat and Ruskai’s Conjecture Three dot Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension three the scalar is negative one half. It lies between negative one and zero throughout the allowed range.",
+      "clause": "critical-parameter",
+      "conclusion": "The leading block of the matrix uses the negative reciprocal fixed in the conjecture.",
+      "definitions": "The denominator is the natural dimension minus one embedded in the complex numbers, and the numerator is negative one.",
+      "dependencies": "Equation Eleven supplies the leading scalar block. Conjecture Three dot Thirteen specifies its value.",
+      "hypotheses": "The dimension bound makes the denominator at least two, so this is the complex image of the paper’s real critical scalar.",
+      "nonvacuity": "The fixed scalar is defined with nonzero denominator in every dimension under consideration.",
+      "quantifiers": "The dimension determines the scalar for all matrices, without any additional scalar quantifier.",
+      "scope_and_credit": "The authors state this value in the numbered conjecture and analyze the other parameters in Theorem Three dot Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension three the lower block is two by two. The zero branches isolate the leading coordinate before shifting the lower block indices down by one.",
+      "clause": "shared-reflection-and-block",
+      "conclusion": "The lower block is twice the rank one projection minus the identity, giving exactly the common reflection specified in the paper.",
+      "definitions": "The mixed blocks are zero. Each entry of the lower block is twice the product of the corresponding real coordinates, embedded in the complex numbers, minus the identity entry.",
+      "dependencies": "The block entries use the fixed scalar, the real witness coordinates and the lower identity matrix. The unit condition gives the projection property.",
+      "hypotheses": "The norm identity makes the outer product the orthogonal projection onto the witness line. The real column has the same transpose and conjugate transpose.",
+      "nonvacuity": "When both full matrix indices are nonzero, their finite bounds put the shifted entries in the coordinate domain. A unit vector with a zero coordinate still defines the reflection.",
+      "quantifiers": "One existential unit vector determines the base matrix before the cyclic index is introduced. Every index uses that same block.",
+      "scope_and_credit": "Equation Eleven defines the block arrangement and Conjecture Three dot Thirteen specifies its common reflection for all indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero gives the base block. When an index falls below the exponent, modular subtraction wraps it to the last coordinates.",
+      "clause": "cyclic-conjugation",
+      "conclusion": "The modular rule for the two indices agrees with the negative power on the left of Equation Eleven and the positive power on its right.",
+      "definitions": "The shift sends each standard basis column to its predecessor. Conjugating by its negative power on the left therefore reads both indices of the original block by modular subtraction.",
+      "dependencies": "The conjugation uses the cyclic shift on page nine and the block form and power conventions in Equation Eleven on page ten.",
+      "hypotheses": "The dimension is positive and the exponent is less than it. Adding the dimension before subtraction prevents truncation in the natural numbers.",
+      "nonvacuity": "Every resulting index is below the positive dimension and can be used to read the same block at each exponent.",
+      "quantifiers": "The finite exponent index ranges over zero through one less than the dimension, for paper indices one through the dimension.",
+      "scope_and_credit": "This cyclic convention is the one fixed by Haagerup, Musat and Ruskai in Section Three, subsection One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension three the family contains nine indexed products. Coincidence of products from distinct pairs would make that family dependent.",
+      "clause": "ordered-products-and-independence",
+      "conclusion": "The frozen proposition states the affirmative direction. The full family includes each square and both orders of every pair of distinct indices.",
+      "definitions": "The first and second indices select matrices in multiplication order and the product lies in the complex square matrix space.",
+      "dependencies": "The indexed reading follows the two pairs of Gram matrix indices in Remark Three dot Four and the explicit index bounds in Theorem Three dot Nine.",
+      "hypotheses": "All products come from the one real witness and the critical scalar. Linear independence uses the complex module structure on the matrix space.",
+      "nonvacuity": "The ordered family has the same cardinality as the complex dimension of the matrix space. Independence is a substantive condition on the chosen witness.",
+      "quantifiers": "The conclusion concerns the family on every ordered pair, with one possible complex coefficient per pair in a linear relation.",
+      "scope_and_credit": "The source of the claim is Conjecture Three dot Thirteen on page seventeen. Theorem Three dot Nine gives a consequence conditional on the existence of a witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e64e25a75aa698209ae2926a87fa8b15d6c5cbba7f40eb897c0e6bd72133dd6d",
+  "repository": "lean4human/L4H-20261211-203853-2BBC-CyclicReflectionProductsAreLinearlyIndependent",
+  "reviewer_operation": "site-review-4daNaXn2sdtIKNlIXI6Qmo4zkxhRFcWlCIYBnUbvsP0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete numbered conjecture quantifies the dimension, chooses one real unit vector, fixes the critical scalar and the common reflection, and asks for complex linear independence of the ordered products. The frozen manuscript gives the shift and block conjugation from the paper and the Lean target implements both using modular indices. The Gram matrix and the earlier conditional theorem confirm the ordered pair interpretation of the product family.",
+  "source_digest": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98",
+  "target_id": "proposition"
+}

@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 3$, does there exist a real unit vector $x\\in\\mathbb R^{d-1}$",
+      "id": "dimension-and-real-unit-witness",
+      "lean_fragment": "  ∀ d : ℕ, 3 ≤ d →\n    ∃ x : Fin (d - 1) → ℝ,\n      Finset.univ.sum (fun i => (x i) ^ 2) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $t=-1/(d-1)$. Let $e_1,\\ldots,e_d$ be the standard basis",
+      "id": "critical-parameter",
+      "lean_fragment": "let t : ℂ := -(1 : ℂ) / ((d - 1 : ℕ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real vector $x=(x_1,\\ldots,x_{d-1})^{\\mathsf T}$ satisfying $\\sum_{j=1}^{d-1}x_j^2=1$, set $V=2xx^{\\mathsf T}-I_{d-1}$. Use the same reflection $V$ for every index in the definition",
+      "id": "shared-reflection-and-block",
+      "lean_fragment": "let B : Matrix (Fin d) (Fin d) ℂ := fun i j =>\n          if hi : i.val = 0 then\n            if j.val = 0 then t else 0\n          else if hj : j.val = 0 then\n            0\n          else\n            let row : Fin (d - 1) := ⟨i.val - 1, by\n              have bound := i.isLt\n              omega⟩\n            let col : Fin (d - 1) := ⟨j.val - 1, by\n              have bound := j.isLt\n              omega⟩\n            2 * (x row : ℂ) * (x col : ℂ) - (if row = col then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $e_1,\\ldots,e_d$ be the standard basis of $\\mathbb C^d$, with $e_{d+1}=e_1$, and let $S=\\sum_{k=1}^d e_k e_{k+1}^{*}$ be the cyclic shift. For a real vector $x=(x_1,\\ldots,x_{d-1})^{\\mathsf T}$ satisfying $\\sum_{j=1}^{d-1}x_j^2=1$, set $V=2xx^{\\mathsf T}-I_{d-1}$. Use the same reflection $V$ for every index in the definition\n$$\nA_m=S^{-(m-1)}\\begin{pmatrix}t&0\\\\0&V\\end{pmatrix}S^{m-1},\\qquad m=1,\\ldots,d.\n$$",
+      "id": "cyclic-conjugation",
+      "lean_fragment": "let shiftIndex (m i : Fin d) : Fin d :=\n          ⟨(i.val + d - m.val) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n        let A (m : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n          fun i j => B (shiftIndex m i) (shiftIndex m j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the family of all $d^2$ ordered products $(A_mA_n)_{1\\le m,n\\le d}$ defined below is linearly independent over $\\mathbb C$ in $M_d(\\mathbb C)$?",
+      "id": "ordered-products-and-independence",
+      "lean_fragment": "LinearIndependent ℂ (fun p : Fin d × Fin d => A p.1 * A p.2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3be17c37e69e764b635251857d1af7d8f320e1a",
+  "reading": {
+    "en": {
+      "contribution": "The formal target chooses a real unit vector for each allowed dimension, constructs a common reflection from it, applies the cyclic shift to form the matrices and asks for complex linear independence of all ordered products.",
+      "credit": "Uffe Haagerup, Magdalena Musat and Mary Beth Ruskai posed the conjecture in their paper on unital quantum channels. The fourth arXiv version records exact Maple computations for dimensions three through seven.",
+      "motivation": "At the critical parameter the uniform reflection gives dependent matrix products. The authors ask whether a suitable real unit vector gives independent products in each dimension from three onward. A positive answer would supply the witness for their generic extremality theorem at that parameter.",
+      "statement": "For every integer $d\\ge 3$, does there exist a real unit vector $x\\in\\mathbb R^{d-1}$ such that the family of all $d^2$ ordered products $(A_mA_n)_{1\\le m,n\\le d}$ defined below is linearly independent over $\\mathbb C$ in $M_d(\\mathbb C)$?",
+      "title": "Haagerup–Musat–Ruskai conjecture on cyclic reflection products at the critical parameter"
+    },
+    "zh": {
+      "contribution": "形式化目标在每个允许的维数中要求选取一个实单位向量。它从该向量构造一个共同的反射矩阵，经循环移位得到矩阵族，并要求全部有序二重乘积在复数域上线性无关。",
+      "credit": "Uffe Haagerup、Magdalena Musat 和 Mary Beth Ruskai 在关于保单位量子信道极端点与可因子化性的论文中提出该猜想。第四版预印本记载了三至七维的 Maple 精确计算。",
+      "motivation": "在临界参数处，由等坐标单位向量构造的反射给出线性相关的矩阵乘积。作者询问从三维起是否每个维数都有使这些乘积线性无关的实单位向量。肯定答案将为作者关于信道极端性的泛性定理在该参数处提供所需的见证。",
+      "statement": "对每个整数 $d\\ge 3$，是否存在一个实单位向量 $x\\in\\mathbb R^{d-1}$，使得下述全部 $d^2$ 个有序乘积 $(A_mA_n)_{1\\le m,n\\le d}$ 在 $M_d(\\mathbb C)$ 中复线性无关？",
+      "title": "Haagerup、Musat 和 Ruskai 关于临界参数处循环反射矩阵乘积的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203853-2BBC-CyclicReflectionProductsAreLinearlyIndependent",
+  "review_scope": {
+    "boundary_cases": "Dimension three gives a two coordinate real witness and nine ordered products. The finite modular rule wraps exactly as in the paper.",
+    "correspondence": {
+      "conclusion": "Every ordered product, including every square, belongs to a single linearly independent family over the complex numbers in the complex square matrix space.",
+      "correspondence": "The zero based Lean coordinates encode Equation Eleven by subtracting the exponent modulo the dimension on both block indices. The product family is indexed by a pair and tested over the complex numbers.",
+      "definitions": "Page nine fixes the shift. Equation Eleven supplies the block and the cyclic conjugates. The numbered conjecture specifies the common reflection from the real unit vector.",
+      "hypotheses": "The dimension is at least three and the existential vector is real with Euclidean norm one. The critical scalar is the negative reciprocal of one less than the dimension.",
+      "reviewer": "site-review-4daNaXn2sdtIKNlIXI6Qmo4zkxhRFcWlCIYBnUbvsP0",
+      "scope": "The numbered conjecture fixes the real witness at the critical parameter. The preceding preview explains the conditional generic extremality theorem, and the numerical paragraph gives evidence for five dimensions.",
+      "source_statement": "Conjecture Three dot Thirteen on page seventeen of the fourth arXiv version asks for a real witness in every dimension from three onward at the critical parameter."
+    },
+    "dependencies": "The shift on page nine, Equation Eleven on page ten and the common reflection on page seventeen give the definitions. Remark Three dot Four and Theorem Three dot Nine confirm the indexed reading.",
+    "domains": "The dimension ranges over natural numbers at least three. The witness has real entries and is embedded in complex matrices whose linear combination coefficients are complex.",
+    "nonvacuity": "The unit sphere is nonempty and the critical scalar is defined in every allowed dimension. The independence requirement remains substantive for a unit witness.",
+    "preparer": "site-publication-e3be17c37e69e764b635251857d1af7d8f320e1a",
+    "reviewer": "site-review-4daNaXn2sdtIKNlIXI6Qmo4zkxhRFcWlCIYBnUbvsP0",
+    "source_sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98",
+    "target_digest": "611e1106bb2cefbcbc07a7e38e708ea57978af428cb2a7ef009231d250bc5b77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Uffe Haagerup",
+      "Magdalena Musat",
+      "Mary Beth Ruskai"
+    ],
+    "locator": "Conjecture Three dot Thirteen in Section Three, subsection Three, part Two, on page seventeen of the fourth arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Haagerup, Musat, and Ruskai formulated the conjecture and reported exact Maple computations for dimensions three through seven.",
+    "revision": "e3be17c37e69e764b635251857d1af7d8f320e1a",
+    "sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98"
+  },
+  "source_digest": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98",
+  "sources": {
+    "README.md": {
+      "sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d →\n    ∃ x : Fin (d - 1) → ℝ,\n      Finset.univ.sum (fun i => (x i) ^ 2) = 1 ∧\n        let t : ℂ := -(1 : ℂ) / ((d - 1 : ℕ) : ℂ)\n        let B : Matrix (Fin d) (Fin d) ℂ := fun i j =>\n          if hi : i.val = 0 then\n            if j.val = 0 then t else 0\n          else if hj : j.val = 0 then\n            0\n          else\n            let row : Fin (d - 1) := ⟨i.val - 1, by\n              have bound := i.isLt\n              omega⟩\n            let col : Fin (d - 1) := ⟨j.val - 1, by\n              have bound := j.isLt\n              omega⟩\n            2 * (x row : ℂ) * (x col : ℂ) - (if row = col then 1 else 0)\n        let shiftIndex (m i : Fin d) : Fin d :=\n          ⟨(i.val + d - m.val) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n        let A (m : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n          fun i j => B (shiftIndex m i) (shiftIndex m j)\n        LinearIndependent ℂ (fun p : Fin d × Fin d => A p.1 * A p.2)\n",
+    "state": "preparing",
+    "target_digest": "611e1106bb2cefbcbc07a7e38e708ea57978af428cb2a7ef009231d250bc5b77"
+  },
+  "target_id": "proposition"
+}
