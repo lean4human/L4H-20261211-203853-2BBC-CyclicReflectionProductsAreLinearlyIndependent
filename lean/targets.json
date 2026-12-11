@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203853-2BBC-CyclicReflectionProductsAreLinearlyIndependent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 3$, does there exist a real unit vector $x\\in\\mathbb R^{d-1}$ such that the family of all $d^2$ ordered products $(A_mA_n)_{1\\le m,n\\le d}$ defined below is linearly independent over $\\mathbb C$ in $M_d(\\mathbb C)$?",
+          "title": "Haagerup–Musat–Ruskai conjecture on cyclic reflection products at the critical parameter",
+          "value": "A positive answer would supply the rank-one reflection witness at the critical parameter in every dimension. The authors’ generic extremality theorem would then apply to the corresponding family of unital trace-preserving completely positive maps at that parameter."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 3$，是否存在一个实单位向量 $x\\in\\mathbb R^{d-1}$，使得下述全部 $d^2$ 个有序乘积 $(A_mA_n)_{1\\le m,n\\le d}$ 在 $M_d(\\mathbb C)$ 中复线性无关？",
+          "title": "Haagerup、Musat 和 Ruskai 关于临界参数处循环反射矩阵乘积的猜想",
+          "value": "肯定答案将为每个维数在临界参数处给出一个由秩一投影构造的反射见证，并使作者关于量子信道一般极端性的定理适用于该参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Uffe Haagerup",
+          "Magdalena Musat",
+          "Mary Beth Ruskai"
+        ],
+        "locator": "Conjecture Three dot Thirteen in Section Three, subsection Three, part Two, on page seventeen of the fourth arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Haagerup, Musat, and Ruskai formulated the conjecture and reported exact Maple computations for dimensions three through seven.",
+        "revision": "e3be17c37e69e764b635251857d1af7d8f320e1a",
+        "sha256": "ecde9279ad44a4e4ec197f114a5bf639fb0ffbaa2f72ae36595eed630e8f5b98"
+      },
+      "state": "preparing",
+      "target_digest": "611e1106bb2cefbcbc07a7e38e708ea57978af428cb2a7ef009231d250bc5b77"
+    }
+  }
 }
